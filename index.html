@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Dimzz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: #4e54c8;
+            color: white;
+            text-align: center;
+            padding: 25px 20px;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .payment-methods {
+            padding: 25px;
+        }
+        
+        .payment-title {
+            font-size: 18px;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .payment-option {
+            display: flex;
+            align-items: center;
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .payment-option:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-color: #4e54c8;
+        }
+        
+        .payment-option.selected {
+            border-color: #4e54c8;
+            background: rgba(78, 84, 200, 0.05);
+        }
+        
+        .payment-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 10px;
+            margin-right: 15px;
+            font-size: 24px;
+            color: white;
+        }
+        
+        .dana .payment-icon {
+            background: #00a3e0;
+        }
+        
+        .gopay .payment-icon {
+            background: #00aae7;
+        }
+        
+        .ovo .payment-icon {
+            background: #4c2a86;
+        }
+        
+        .payment-info {
+            flex: 1;
+        }
+        
+        .payment-info h3 {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .payment-info p {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .payment-number {
+            font-weight: 600;
+            color: #4e54c8 !important;
+        }
+        
+        .checkmark {
+            color: #4e54c8;
+            font-size: 18px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .payment-option.selected .checkmark {
+            opacity: 1;
+        }
+        
+        .instructions {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .instructions.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .instructions h3 {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .instructions ol {
+            padding-left: 20px;
+            color: #666;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-copy {
+            background: #4e54c8;
+            color: white;
+            flex: 1;
+            margin-right: 10px;
+        }
+        
+        .btn-copy:hover {
+            background: #3a3f99;
+        }
+        
+        .btn-confirm {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-confirm:hover {
+            background: #218838;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 12px;
+            border-top: 1px solid #eee;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                border-radius: 15px;
+            }
+            
+            .header {
+                padding: 20px 15px;
+            }
+            
+            .payment-methods {
+                padding: 20px;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn-copy {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Pembayaran Digital</h1>
+            <p>Pilih metode pembayaran yang Anda inginkan</p>
+        </div>
+        
+        <div class="payment-methods">
+            <h2 class="payment-title">Metode Pembayaran</h2>
+            
+            <div class="payment-option dana selected" onclick="selectPayment(this)">
+                <div class="payment-icon">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <div class="payment-info">
+                    <h3>DANA</h3>
+                    <p>No. Telepon: <span class="payment-number">087768820708</span></p>
+                </div>
+                <div class="checkmark">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+            </div>
+            
+            <div class="payment-option gopay" onclick="selectPayment(this)">
+                <div class="payment-icon">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <div class="payment-info">
+                    <h3>Gopay</h3>
+                    <p>No. Telepon: <span class="payment-number">087768820708</span></p>
+                </div>
+                <div class="checkmark">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+            </div>
+            
+            <div class="payment-option ovo" onclick="selectPayment(this)">
+                <div class="payment-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <div class="payment-info">
+                    <h3>OVO</h3>
+                    <p>No. Telepon: <span class="payment-number">087768820708</span></p>
+                </div>
+                <div class="checkmark">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+            </div>
+            
+            <div class="instructions show" id="dana-instructions">
+                <h3>Cara Pembayaran via DANA:</h3>
+                <ol>
+                    <li>Buka aplikasi DANA di ponsel Anda</li>
+                    <li>Pilih menu 'Kirim'</li>
+                    <li>Masukkan nomor 087768820708</li>
+                    <li>Masukkan jumlah pembayaran</li>
+                    <li>Konfirmasi dan masukkan PIN DANA Anda</li>
+                </ol>
+            </div>
+            
+            <div class="instructions" id="gopay-instructions">
+                <h3>Cara Pembayaran via Gopay:</h3>
+                <ol>
+                    <li>Buka aplikasi Gojek di ponsel Anda</li>
+                    <li>Pilih menu 'Bayar'</li>
+                    <li>Ketuk 'Kirim' dan masukkan nomor 087768820708</li>
+                    <li>Masukkan jumlah pembayaran</li>
+                    <li>Konfirmasi dan otorisasi pembayaran</li>
+                </ol>
+            </div>
+            
+            <div class="instructions" id="ovo-instructions">
+                <h3>Cara Pembayaran via OVO:</h3>
+                <ol>
+                    <li>Buka aplikasi OVO di ponsel Anda</li>
+                    <li>Pilih menu 'Transfer'</li>
+                    <li>Pilih 'Transfer ke Sesama OVO'</li>
+                    <li>Masukkan nomor 087768820708</li>
+                    <li>Masukkan jumlah dan konfirmasi pembayaran</li>
+                </ol>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn btn-copy" onclick="copyNumber()">
+                    <i class="fas fa-copy"></i> Salin Nomor
+                </button>
+                <button class="btn btn-confirm" onclick="confirmPayment()">
+                    <i class="fas fa-check"></i> Konfirmasi
+                </button>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Pastikan nomor tujuan pembayaran sudah benar sebelum melakukan transfer</p>
+        </div>
+        
+    </div>
+
+    <script>
+        function selectPayment(element) {
+            // Remove selected class from all options
+            document.querySelectorAll('.payment-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked option
+            element.classList.add('selected');
+            
+            // Hide all instructions
+            document.querySelectorAll('.instructions').forEach(inst => {
+                inst.classList.remove('show');
+            });
+            
+            // Show instructions for selected payment
+            if (element.classList.contains('dana')) {
+                document.getElementById('dana-instructions').classList.add('show');
+            } else if (element.classList.contains('gopay')) {
+                document.getElementById('gopay-instructions').classList.add('show');
+            } else if (element.classList.contains('ovo')) {
+                document.getElementById('ovo-instructions').classList.add('show');
+            }
+        }
+        
+        function copyNumber() {
+            const selectedOption = document.querySelector('.payment-option.selected');
+            const numberElement = selectedOption.querySelector('.payment-number');
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = numberElement.textContent;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempTextArea);
+            
+            // Show feedback
+            alert('Nomor ' + numberElement.textContent + ' berhasil disalin!');
+        }
+        
+        function confirmPayment() {
+            const selectedOption = document.querySelector('.payment-option.selected');
+            const method = selectedOption.classList[1]; // dana, gopay, or ovo
+            const number = selectedOption.querySelector('.payment-number').textContent;
+            
+            alert('Anda akan mengonfirmasi pembayaran via ' + method.toUpperCase() + ' ke nomor ' + number);
+        }
+    </script>
+</body>
+</html>
